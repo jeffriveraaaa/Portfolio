@@ -1,3 +1,4 @@
+if (window.anime) {
 anime.timeline({loop: true})
   .add({
     targets: '.ml15 .word',
@@ -16,7 +17,9 @@ anime.timeline({loop: true})
   
 // Wrap every letter in a span
 var textWrapper = document.querySelector('.ml12');
-textWrapper.innerHTML = textWrapper.textContent.replace(/\S/g, "<span class='letter'>$&</span>");
+if (textWrapper) {
+  textWrapper.innerHTML = textWrapper.textContent.replace(/\S/g, "<span class='letter'>$&</span>");
+}
 
 anime.timeline({loop: true})
   .add({
@@ -37,24 +40,27 @@ anime.timeline({loop: true})
   });
  
 
+}
+
 // Navbar
 
-let timVine = document.getElementById("tim-vine");
 let navbar = document.getElementById("main-nav3");
+let header = document.querySelector("header");
 
-let navPos = navbar.getBoundingClientRect().top;
+if (navbar) {
+  let navPos = navbar.getBoundingClientRect().top;
 
-window.addEventListener("scroll", e => {
-  let scrollPos = window.scrollY;
-  if (scrollPos > navPos) {
-    navbar.classList.add('sticky');
-    header.classList.add('navbarOffsetMargin');
-  } else {
-    navbar.classList.remove('sticky');
-    header.classList.remove('navbarOffsetMargin');
-  }
-});
-
+  window.addEventListener("scroll", () => {
+    let scrollPos = window.scrollY;
+    if (scrollPos > navPos) {
+      navbar.classList.add('sticky');
+      if (header) header.classList.add('navbarOffsetMargin');
+    } else {
+      navbar.classList.remove('sticky');
+      if (header) header.classList.remove('navbarOffsetMargin');
+    }
+  });
+}
 const sections = document.querySelectorAll("section");
 const navLi = document.querySelectorAll(".container ul li");
 window.onscroll = () => {
@@ -93,3 +99,4 @@ function reveal() {
 }
 
 window.addEventListener("scroll", reveal);
+window.addEventListener("load", reveal);

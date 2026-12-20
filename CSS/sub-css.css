@@ -520,7 +520,15 @@ iframe {
   float: left;
   width: 33.33%;
   height: 400px;
-  display: none; /* Hide all elements by default */
+}
+
+/* Hide until the filter script runs (only when JavaScript is available) */
+.js .column2 {
+  display: none;
+}
+
+.js .column2.show {
+  display: block;
 }
 
 /* Clear floats after rows */ 
@@ -656,4 +664,50 @@ div.panel{
   .gfx_column {
     width: 100%;
   }
+}
+
+/* Grouped core skills (Skills section) */
+.skill-groups {
+  margin: 0 0 28px;
+  text-align: center;
+}
+
+.skill-group {
+  margin: 0 0 14px;
+}
+
+.skill-group-title {
+  margin: 0 0 6px;
+  font: 700 12px Arial, sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #553c9a;
+}
+
+.skill-chips {
+  margin: 0;
+  line-height: 2;
+}
+
+.chip {
+  display: inline-block;
+  margin: 2px 3px;
+  padding: 2px 12px;
+  border: 1px solid #b393d3;
+  border-radius: 999px;
+  background: #f3effa;
+  color: #3B3486;
+  font: 500 13px Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* Skills section: keep the grouped skills centered and a readable width */
+#skill-section .text-container {
+  justify-content: center;
+}
+
+#skill-section .text-box {
+  width: 100%;
+  max-width: 1000px;
+  margin: 20px auto;
 }

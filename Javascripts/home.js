@@ -1,11 +1,13 @@
 // ======================
 // Flip Panel
 // ======================
-$(document).ready(function(){
-  $("#flip").click(function(){
-    $("#panel").slideToggle("slow");
+if (window.jQuery) {
+  $(document).ready(function(){
+    $("#flip").click(function(){
+      $("#panel").slideToggle("slow");
+    });
   });
-});
+}
 
 // ======================
 // Carousel
@@ -16,6 +18,7 @@ carousel();
 function carousel() {
   var i;
   var x = document.getElementsByClassName("mySlides");
+  if (!x.length) return;
   for (i = 0; i < x.length; i++) {
     x[i].style.display = "none";  
   }
@@ -28,6 +31,7 @@ function carousel() {
 // ======================
 // Anime.js Text Animations
 // ======================
+if (window.anime) {
 anime.timeline({loop: true})
   .add({
     targets: '.ml15 .word',
@@ -87,6 +91,8 @@ if (textWrapper) {
       duration: 1100,
       delay: (el, i) => 50000 + 30 * i
     });
+}
+
 }
 
 // ======================
@@ -184,6 +190,7 @@ function reveal() {
   }
 }
 window.addEventListener("scroll", reveal);
+window.addEventListener("load", reveal);
 
 // ======================
 // Canvas Background Animation

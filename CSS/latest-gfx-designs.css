@@ -121,7 +121,7 @@
   }
 
   #li_gfx {
-    display: list-item;
+    display: list-item !important;
     width: 100%;
     /* optional: make the link span full width */
   }

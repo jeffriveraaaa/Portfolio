@@ -1,13 +1,58 @@
+var prefersReducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
 // ======================
 // Flip Panel
 // ======================
-if (window.jQuery) {
-  $(document).ready(function(){
-    $("#flip").click(function(){
-      $("#panel").slideToggle("slow");
-    });
+(function () {
+  var flip = document.getElementById("flip");
+  var panel = document.getElementById("panel");
+  if (!flip || !panel) return;
+
+  flip.setAttribute("role", "button");
+  flip.setAttribute("tabindex", "0");
+  flip.setAttribute("aria-controls", "panel");
+  flip.setAttribute("aria-expanded", "false");
+
+  var busy = false;
+  function toggle() {
+    if (busy) return;
+    var opening = getComputedStyle(panel).display === "none";
+    flip.setAttribute("aria-expanded", opening ? "true" : "false");
+    var canAnimate = !!panel.animate && !prefersReducedMotion;
+
+    if (opening) {
+      panel.style.display = "block";
+      if (canAnimate) {
+        busy = true;
+        panel.style.overflow = "hidden";
+        panel.animate([{ height: "0px", opacity: 0 }, { height: panel.scrollHeight + "px", opacity: 1 }],
+          { duration: 400, easing: "ease" }).onfinish = function () {
+          panel.style.overflow = "";
+          busy = false;
+        };
+      }
+    } else if (canAnimate) {
+      busy = true;
+      panel.style.overflow = "hidden";
+      panel.animate([{ height: panel.offsetHeight + "px", opacity: 1 }, { height: "0px", opacity: 0 }],
+        { duration: 400, easing: "ease" }).onfinish = function () {
+        panel.style.display = "none";
+        panel.style.overflow = "";
+        busy = false;
+      };
+    } else {
+      panel.style.display = "none";
+    }
+  }
+
+  flip.addEventListener("click", toggle);
+  flip.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggle();
+    }
   });
-}
+})();
 
 // ======================
 // Carousel
@@ -31,7 +76,7 @@ function carousel() {
 // ======================
 // Anime.js Text Animations
 // ======================
-if (window.anime) {
+if (window.anime && !prefersReducedMotion) {
 anime.timeline({loop: true})
   .add({
     targets: '.ml15 .word',
@@ -196,7 +241,7 @@ window.addEventListener("load", reveal);
 // Canvas Background Animation
 // ======================
 var canvas = document.getElementById('moving');
-if(canvas){
+if(canvas && !prefersReducedMotion){
     var context = canvas.getContext('2d'),
         points = [],
         velocity2 = 5,

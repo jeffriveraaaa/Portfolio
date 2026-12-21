@@ -43,7 +43,7 @@ header h1 {
   -webkit-background-clip: text;
 }
 
-#GFX_h1{
+.GFX_h1{
   font-size: 45px;
   font-weight: 600;
   background-image: linear-gradient(to left, #7743DB, #D96098);
@@ -52,7 +52,7 @@ header h1 {
   -webkit-background-clip: text;
 }
 
-#Web-Designs-h1{
+.Web-Designs-h1{
   font-size: 35px;
   font-weight: 600;
   background-image: linear-gradient(to left, #553c9a, #b393d3);
@@ -61,7 +61,7 @@ header h1 {
   -webkit-background-clip: text;
 }
 
-#Linked-h1{
+.Linked-h1{
   background-image: linear-gradient(to left, #7743DB, #EC255A);
   color: transparent;
   background-clip: text;

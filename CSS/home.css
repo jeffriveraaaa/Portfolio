@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css?family=Lato');
 
 body {
   color: #16213E;
@@ -95,7 +94,7 @@ ul {
 }
 
 
-#socials { 
+.socials { 
   position: relative;
   z-index: 1;
   margin: 2px;
@@ -107,10 +106,10 @@ ul {
   transition: 0.3s;
 }
 
-#socials:hover {
+.socials:hover {
   opacity: 1;
   color: #ffffff;
-  height: 62x;
+  height: 62px;
   width: 62px;
 }
 
@@ -184,10 +183,7 @@ p.p1 {
   text-align: justify;
   font-size: 15px;
   font-weight: 500;
-  background-image: linear-gradient(to left, #06283D, #06283D);
-  color: transparent;
-  background-clip: text;
-  -webkit-background-clip: text;
+  color: #06283D;
   transition: 0.3s;
 }
 
@@ -198,7 +194,7 @@ p.p1noj {
   transition: 0.3s;
 }
 
-#p11:hover{
+.p11:hover{
   text-decoration: underline;
   padding-left: 15px;
 }
@@ -214,10 +210,7 @@ p.p5 {
   line-height: 1;
   font-size: 15px;
   font-weight: bold;
-  background-image: linear-gradient(to left, #ffffff, #ffffff);
-  color: transparent;
-  background-clip: text;
-  -webkit-background-clip: text;
+  color: #ffffff;
   transition: 0.3s;
   text-align: left;
 }
@@ -227,10 +220,7 @@ p.p5sub {
   text-align: justify;
   font-size: 14px;
   font-weight: 500;
-  background-image: linear-gradient(to left, #f9f6f2, #f9f6f2);
-  color: transparent;
-  background-clip: text;
-  -webkit-background-clip: text;
+  color: #f9f6f2;
   transition: 0.3s;
 }
 
@@ -247,10 +237,7 @@ h1{
 h1.headerprofile {
   font-size: 40px;
   font-weight: 500;
-  background-image: linear-gradient(to left, #ffffff, #F9F9F9);
-  color: transparent;
-  background-clip: text;
-  -webkit-background-clip: text;
+  color: #ffffff;
   transition: 0.3s;
 }
 
@@ -263,10 +250,7 @@ h1.simulation-text-header{
   font-size: 40px;
   text-align: center;
   font-weight: 500;
-  background-image: linear-gradient(to left, #ffffff, #F9F9F9);
-  color: transparent;
-  background-clip: text;
-  -webkit-background-clip: text;
+  color: #ffffff;
   transition: 0.3s;
 }
 
@@ -405,10 +389,6 @@ div.image-wrapper:hover {
   cursor: pointer;
   animation: button-anim 6.6s normal;
   transition: all 0.3s ease-out;
-}
-
-#btn-hide{
-  display: relative;
 }
 
 @keyframes button-anim {
@@ -557,12 +537,9 @@ a{
   font-size: 8px;
 }
 
-#educ-h1{
+.educ-h1{
   font-weight: 600;
-  background-image: linear-gradient(to left, #f9f6f2, #f9f6f2);
-  color: transparent;
-  background-clip: text;
-  -webkit-background-clip: text;
+  color: #f9f6f2;
   transition: 0.3s;
 }
 

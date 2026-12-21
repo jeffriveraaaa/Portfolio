@@ -1,4 +1,5 @@
-if (window.anime) {
+var prefersReducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+if (window.anime && !prefersReducedMotion) {
 anime.timeline({loop: true})
   .add({
     targets: '.ml15 .word',

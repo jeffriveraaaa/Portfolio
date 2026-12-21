@@ -70,3 +70,7 @@
 .mockups-btn:hover .dropbtn {
   background-color: #b294eb;
 }
+
+.mockups-btn:focus-within .mockups-btn-content {
+  display: block;
+}

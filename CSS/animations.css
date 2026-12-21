@@ -254,3 +254,33 @@ section .text-container .text-box h3{
   transform: translateY(0);
 }
 
+
+
+/* Visible keyboard focus */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #ffbf47;
+  outline-offset: 2px;
+}
+
+/* Fallback for browsers without gradient-clipped text */
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  header h1, .GFX_h1, .Web-Designs-h1, .Linked-h1 { color: #553c9a !important; }
+  .text, p.text3, div.desc { color: #354259 !important; }
+}
+
+/* Respect "reduce motion" settings */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
